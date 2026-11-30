@@ -1,0 +1,33 @@
+/* About page: story, credentials timeline, philosophy, stats band and memberships. */
+(function () {
+  var U = UI, ic = U.ic, S = SITE;
+  var values = [['steth', 'Listen first', 'Every plan begins with your story, not a template. Time is built into every consultation.'], ['target', 'Least invasive, always', 'Laser, keyhole and non-surgical options are explored before any open procedure.'], ['heart', 'Follow through', 'Direct access to the care team and structured follow-up until you are fully well.']];
+
+  var story =
+    '<section class="relative overflow-hidden bg-cream py-20 lg:py-28"><div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8"><div class="relative lg:col-span-5" data-reveal="right"><div class="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-forest shadow-2xl shadow-forest/20"><div data-parallax=".08" class="absolute inset-x-0 -top-[10%] h-[120%]">' + IMG.tag('doctorConference', { cls: 'h-full w-full object-cover object-top', eager: 1 }) + '</div></div>' +
+    '<div aria-hidden="true" class="absolute -bottom-5 -right-5 -z-10 h-full w-full rounded-[2rem] border-2 border-gold/50"></div>' +
+    '<div class="absolute left-3 top-8 animate-float rounded-2xl bg-white p-4 shadow-xl ring-1 ring-ink/5 sm:-left-8 sm:top-10"><p class="font-display text-3xl font-semibold text-pine">12,000+</p><p class="text-xs text-ink/55">Patients treated</p></div></div>' +
+    '<div class="lg:col-span-7">' + U.heading({ eyebrow: 'My story', title: 'A surgeon who explains before she operates' }) +
+    '<div class="mt-6 space-y-4 text-base leading-relaxed text-ink/70" data-reveal data-delay="100"><p>Dr. Nabila Rahman is a consultant urologist and laparoscopic surgeon based in Dhaka. She trained at Dhaka Medical College and BSMMU, followed by an endourology fellowship in Singapore.</p><p>Today she is an Associate Professor of Urology and sees patients at three chambers, with a special interest in stone disease, prostate care and women’s urology.</p></div>' +
+    '<div class="mt-8 grid gap-4 sm:grid-cols-2" data-reveal data-delay="200">' + [['Specialty', 'Urology & laparoscopic surgery'], ['Credentials', S.degrees], ['Registration', S.reg], ['Languages', 'Bangla, English, Hindi']].map(function (r) { return '<div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-ink/5"><p class="text-xs font-semibold uppercase tracking-[.14em] text-sea">' + r[0] + '</p><p class="mt-1.5 text-sm font-semibold text-pine">' + r[1] + '</p></div>'; }).join('') + '</div>' +
+    '<div class="mt-8 flex flex-wrap gap-3" data-reveal data-delay="300"><a href="appointment.html" class="' + U.BTN.dark + '">Book appointment ' + ic('arrow', 'h-4 w-4') + '</a><a href="chambers.html" class="' + U.BTN.outline + '">View chambers</a></div></div></div></section>';
+
+  var band =
+    '<section class="relative isolate overflow-hidden bg-pine py-16 text-white"><div aria-hidden="true" class="absolute inset-0 -z-10 overflow-hidden"><div data-parallax=".2" class="absolute inset-x-0 -top-[30%] h-[160%]">' + IMG.tag('surgery', { cls: 'h-full w-full object-cover opacity-20', alt: '' }) + '</div><div class="absolute inset-0 bg-pine/80"></div></div>' +
+    '<dl class="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 px-5 text-center lg:grid-cols-4 lg:px-8">' + [[14, '+', 'Years of practice', 0], [12000, '+', 'Patients treated', 0], [3200, '+', 'Stone procedures', 0], [4.9, '/5', 'Patient rating', 1]].map(function (s, i) { return '<div data-reveal data-delay="' + i * 100 + '"><dd class="font-display text-4xl font-semibold text-mint sm:text-5xl" data-count="' + s[0] + '" data-suffix="' + s[1] + '" data-dec="' + s[3] + '">' + s[0] + s[1] + '</dd><dt class="mt-2 text-sm text-pale">' + s[2] + '</dt></div>'; }).join('') + '</dl></section>';
+
+  var timeline =
+    '<section class="bg-white py-20 lg:py-28"><div class="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-12 lg:px-8"><div class="lg:col-span-4"><div class="lg:sticky lg:top-28">' + U.heading({ eyebrow: 'Training & experience', title: 'Credentials built over 14 years' }) + '</div></div>' +
+    '<ol class="relative space-y-8 border-l-2 border-mint/40 pl-8 lg:col-span-8">' + TIMELINE.map(function (t, i) {
+      return '<li class="relative" data-reveal="left" data-delay="' + i * 80 + '"><span class="absolute -left-[2.6rem] top-1 grid h-5 w-5 place-items-center rounded-full bg-mint ring-4 ring-white"><span class="h-2 w-2 rounded-full bg-pine"></span></span><div class="rounded-2xl bg-cream p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"><span class="text-xs font-semibold uppercase tracking-[.16em] text-sea">' + t.y + '</span><h3 class="mt-1 font-display text-xl font-semibold text-pine">' + t.t + '</h3><p class="mt-1 text-sm text-ink/65">' + t.d + '</p></div></li>';
+    }).join('') + '</ol></div></section>';
+
+  var philosophy =
+    '<section class="relative overflow-hidden bg-cream py-20 lg:py-28"><div class="mx-auto max-w-7xl px-5 lg:px-8">' + U.heading({ eyebrow: 'Philosophy of care', title: 'Three promises to every patient', center: true }) +
+    '<div class="mt-12 grid gap-6 md:grid-cols-3">' + values.map(function (v, i) {
+      return '<div data-reveal data-delay="' + i * 120 + '" class="h-full"><div class="group h-full rounded-3xl bg-white p-8 shadow-sm ring-1 ring-ink/5 transition duration-500 hover:-translate-y-2 hover:bg-pine hover:shadow-2xl"><span class="grid h-14 w-14 place-items-center rounded-2xl bg-mint/25 text-sea transition duration-500 group-hover:rotate-[-8deg] group-hover:bg-mint group-hover:text-ink">' + ic(v[0], 'h-7 w-7') + '</span><h3 class="mt-6 font-display text-2xl font-semibold text-pine transition group-hover:text-white">' + v[1] + '</h3><p class="mt-3 text-sm leading-relaxed text-ink/65 transition group-hover:text-pale">' + v[2] + '</p></div></div>';
+    }).join('') + '</div>' +
+    '<div class="mt-16 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-ink/5 sm:p-10" data-reveal><h3 class="font-display text-2xl font-semibold text-pine">Professional memberships</h3><ul class="mt-6 grid gap-4 sm:grid-cols-2">' + S.memberships.map(function (m) { return '<li class="flex items-center gap-3 text-sm font-medium text-ink/75"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint/25 text-sea">' + ic('award', 'h-4 w-4') + '</span>' + m + '</li>'; }).join('') + '</ul></div></div></section>';
+
+  U.mount(U.hero({ eyebrow: 'About', title: 'Compassionate urology, backed by <span class="font-display italic text-mint">modern surgery</span>', sub: 'Fellowship-trained, patient-first and always available to explain your options.', img: 'doctorTablet', pos: '75% 25%' }) + story + band + timeline + philosophy);
+})();
